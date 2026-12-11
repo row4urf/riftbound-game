@@ -2,368 +2,184 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10101b">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2349c9ff' d='M20 0 40 20 20 40 0 20z'/%3E%3Cpath fill='%23ff9a4a' d='m20 9 11 11-11 11L9 20z'/%3E%3C/svg%3E">
-  <title>RIFTBOUND — Drop into the unknown</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5eee2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%231f2928' d='M4 23h6l6-10h8l6 10h6v4h-7l-4-8h-7l-5 8H4z'/%3E%3Ccircle cx='11' cy='28' r='5' fill='%23ff784f'/%3E%3Ccircle cx='30' cy='28' r='5' fill='%2341bdb0'/%3E%3C/svg%3E">
+  <title>VOLT CITY — Electric coast ride</title>
   <style>
     :root {
-      --ink: #10101b;
-      --panel: #1a1928;
-      --panel-2: #242236;
-      --muted: #a7a4bb;
-      --white: #f7f5ff;
-      --blue: #49c9ff;
-      --violet: #9c67ff;
-      --orange: #ff9a4a;
-      --line: rgba(255,255,255,.1);
-      --condensed: "Arial Narrow", Impact, "Liberation Sans Narrow", sans-serif;
-      --body: "DM Sans", Arial, sans-serif;
+      --paper:#f5eee2;--paper-bright:#fffaf0;--ink:#1f2928;--muted:#777a70;
+      --teal:#41bdb0;--coral:#ff784f;--yellow:#f2c65d;--line:#ded7c9;
+      --display:"Arial Narrow",Impact,sans-serif;--body:"DM Sans",Arial,sans-serif;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--ink); color: var(--white); font-family: var(--body); }
-    button { font: inherit; }
-    .shell { max-width: 1440px; margin: auto; overflow: hidden; min-height: 100vh; background: #12111d; }
-    header {
-      height: 76px; padding: 0 clamp(20px, 5vw, 72px); display: flex; align-items: center; gap: 42px;
-      position: relative; z-index: 5; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(17,16,28,.94);
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body)}
+    button{font:inherit}
+    .wrap{max-width:1540px;margin:auto;padding:0 clamp(16px,4.2vw,64px)}
+    header{height:78px;display:flex;align-items:center;border-bottom:1px solid var(--line);gap:38px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font:900 20px var(--display);letter-spacing:1.6px}
+    .mark{width:32px;height:26px;position:relative}
+    .mark:before{content:"";position:absolute;left:2px;right:4px;top:3px;height:15px;border:3px solid var(--ink);border-left:0;border-bottom:0;transform:skewX(-28deg)}
+    .mark:after{content:"";position:absolute;width:25px;height:3px;background:var(--coral);left:2px;bottom:2px;transform:rotate(-25deg)}
+    nav{display:flex;align-items:center;gap:26px}
+    nav a{color:var(--muted);text-decoration:none;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+    nav a:hover,nav a.active{color:var(--ink)}
+    .header-meta{margin-left:auto;display:flex;align-items:center;gap:15px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1px}
+    .online{display:flex;align-items:center;gap:7px}.online i{width:7px;height:7px;border-radius:50%;background:#59ba78;box-shadow:0 0 9px #59ba78}
+    .audio-toggle{border:1px solid var(--line);background:var(--paper-bright);padding:9px 11px;color:var(--ink);font-size:9px;font-weight:900;letter-spacing:.7px;cursor:pointer}
+    main{padding:31px 0 50px}
+    .intro-row{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:23px}
+    .kicker{display:flex;align-items:center;gap:8px;color:#368f86;font-size:9px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+    .kicker:before{content:"";width:20px;height:2px;background:var(--coral)}
+    h1{font:900 clamp(42px,6vw,74px)/.8 var(--display);letter-spacing:-1.6px;margin:12px 0 0;text-transform:uppercase}
+    h1 span{color:var(--coral)}
+    .intro-copy{max-width:305px;color:var(--muted);font-size:11px;line-height:1.7;margin:0 0 3px}
+    .game-layout{display:grid;grid-template-columns:278px minmax(0,1fr);gap:17px;align-items:stretch}
+    .garage{background:var(--paper-bright);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:17px}
+    .panel-heading{display:flex;align-items:center;justify-content:space-between}
+    .panel-heading h2{margin:0;font:900 22px var(--display);text-transform:uppercase;letter-spacing:.5px}
+    .tiny-label{color:var(--muted);font-size:8px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+    .bike-list{display:grid;gap:7px}
+    .bike-choice{display:grid;grid-template-columns:49px 1fr auto;align-items:center;gap:10px;text-align:left;background:transparent;border:1px solid var(--line);padding:8px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+    .bike-choice:hover,.bike-choice.selected{border-color:var(--teal);background:#eff9f5}
+    .bike-thumb{height:40px;display:grid;place-items:center;background:linear-gradient(145deg,#eee7da,#faf4e9)}
+    .bike-thumb svg{width:43px;height:35px}
+    .bike-choice strong{display:block;font:800 13px var(--display);text-transform:uppercase;letter-spacing:.3px}
+    .bike-choice small{display:block;color:var(--muted);font-size:8px;margin-top:3px}
+    .bike-choice .check{color:var(--teal);font-size:13px;font-weight:900}
+    .separator{height:1px;background:var(--line)}
+    .detail-row{display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+    .detail-row span:last-child{font-family:var(--display);font-size:13px}
+    .stat-line{height:5px;background:#e8e2d7;margin-top:5px;overflow:hidden}
+    .stat-line span{height:100%;display:block;background:linear-gradient(90deg,var(--teal),#83cbb7)}
+    .paint-row{display:flex;gap:9px;align-items:center;margin-top:9px}
+    .swatch{width:23px;height:23px;border:2px solid var(--paper-bright);outline:1px solid transparent;border-radius:50%;cursor:pointer}
+    .swatch.active{outline-color:var(--ink)}
+    .garage-footer{margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:8px;font-weight:900;letter-spacing:.8px}
+    .garage-footer strong{color:var(--ink)}
+    .ride-panel{min-width:0;position:relative;background:#b4d7cc;border:1px solid #d5ccba;overflow:hidden;min-height:510px}
+    #rideCanvas{display:block;width:100%;height:100%;min-height:510px;touch-action:none}
+    #bike3dCanvas{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none}
+    .game-hud{position:absolute;inset:0;pointer-events:none}
+    .hud-top{position:absolute;top:15px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start}
+    .location-tag,.weather-tag{padding:9px 11px;background:#fff9eddf;backdrop-filter:blur(8px);color:var(--ink);font-size:8px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+    .location-tag b{color:#368f86}
+    .weather-tag{display:flex;align-items:center;gap:6px;color:#626355}
+    .speed-card{position:absolute;bottom:17px;left:17px;min-width:111px;padding:10px 13px;background:#fff9edeb;backdrop-filter:blur(8px)}
+    .speed-card strong{font:900 38px/.85 var(--display);letter-spacing:-1px}
+    .speed-card strong small{font:800 10px var(--display);letter-spacing:1px;margin-left:4px}
+    .speed-card span{display:block;color:var(--muted);font-size:8px;font-weight:900;letter-spacing:1.2px;margin-top:7px}
+    .ride-score{position:absolute;right:17px;bottom:17px;text-align:right;padding:10px 13px;background:#fff9edeb}
+    .ride-score strong{display:block;color:#368f86;font:900 25px var(--display)}
+    .ride-score span{color:var(--muted);font-size:8px;font-weight:900;letter-spacing:1px}
+    .start-screen{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,#172e3155,#15292b66);transition:opacity .4s}
+    .start-screen.hidden{opacity:0;pointer-events:none}
+    .start-content{text-align:center;color:#fff;text-shadow:0 2px 12px #16363b88}
+    .start-content .tiny-label{color:#e0e8d2}
+    .start-content h2{font:900 clamp(36px,6vw,62px)/.9 var(--display);margin:10px 0;text-transform:uppercase}
+    .start-content p{font-size:10px;color:#f0ede2;margin:0 0 17px}
+    .start-button,.action-button{border:0;background:var(--coral);color:#fff;padding:13px 22px;font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;box-shadow:0 5px 16px #63301d44;transition:transform .15s,filter .15s}
+    .start-button:hover,.action-button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+    .ride-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}
+    .control-legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:8px;font-weight:800}
+    .keycap{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-right:4px;padding:0 4px;border:1px solid #d5cebf;background:var(--paper-bright);color:var(--ink);font-size:8px;font-weight:900}
+    .action-group{display:flex;gap:7px}
+    .action-button{padding:11px 13px;background:var(--ink);font-size:8px;box-shadow:none}
+    .action-button.active{background:var(--coral)}
+    .touch-controls{display:none;pointer-events:none}
+    .touch-stick{position:absolute;bottom:24px;left:16px;width:94px;height:94px;border:1px solid #fff9;border-radius:50%;background:#17272955;pointer-events:auto;touch-action:none}
+    .stick-knob{position:absolute;left:28px;top:28px;width:36px;height:36px;border-radius:50%;background:#fff9;border:1px solid #ffffffcc}
+    .touch-buttons{position:absolute;bottom:23px;right:15px;display:grid;grid-template-columns:55px 55px;gap:6px;pointer-events:auto}
+    .touch-buttons button{height:42px;border:1px solid #fff9;background:#172729cf;color:white;font-size:8px;font-weight:900;letter-spacing:.5px;touch-action:none}
+    .touch-buttons .touch-throttle{grid-row:span 2;height:90px;background:#ff784fdf}
+    .toast{position:absolute;left:50%;top:58px;transform:translate(-50%,-6px);opacity:0;padding:8px 12px;background:#fff9ed;color:var(--ink);font-size:9px;font-weight:900;letter-spacing:.5px;transition:.2s}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .below{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;margin-top:17px;background:var(--line);border:1px solid var(--line)}
+    .feature{background:var(--paper-bright);padding:14px 16px;display:flex;gap:11px;align-items:center}
+    .feature-icon{width:31px;height:31px;flex:none;display:grid;place-items:center;background:#e5f4ed;color:#368f86;font-size:15px}
+    .feature strong{display:block;font:800 13px var(--display);text-transform:uppercase}
+    .feature span{display:block;color:var(--muted);font-size:8px;margin-top:3px}
+    footer{padding:19px 0 26px;display:flex;justify-content:space-between;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.8px}
+    @media(max-width:980px){header{gap:20px}nav{gap:16px}.game-layout{grid-template-columns:238px minmax(0,1fr)}.garage{padding:14px;gap:13px}.ride-panel,#rideCanvas{min-height:470px}}
+    @media(max-width:720px){
+      .wrap{padding:0 14px}header{height:62px;gap:0}.brand{font-size:18px}nav{display:none}.header-meta{gap:8px;font-size:8px}
+      main{padding:24px 0 35px}.intro-row{align-items:flex-start;flex-direction:column;gap:11px;margin-bottom:16px}h1{font-size:52px}.intro-copy{max-width:410px;font-size:10px}
+      .game-layout{display:flex;flex-direction:column-reverse;gap:9px}.ride-panel{min-height:0;height:min(67vh,550px)}#rideCanvas{min-height:0}
+      .garage{padding:13px;gap:11px}.bike-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+      .bike-choice{grid-template-columns:1fr;gap:3px;padding:6px}.bike-thumb{height:36px}.bike-choice strong{font-size:11px}.bike-choice small{font-size:7px}.bike-choice .check{position:absolute;margin-left:2px;margin-top:1px}.separator,.performance,.garage-footer{display:none}
+      .garage-details{display:grid;grid-template-columns:1fr 1fr;gap:10px}.paint-box{grid-column:span 2}.paint-row{margin-top:5px}
+      .ride-controls{align-items:flex-start;flex-direction:column}.control-legend{display:none}.action-group{width:100%}.action-button{flex:1}
+      .touch-controls{display:block}.speed-card{bottom:128px;left:11px;min-width:88px;padding:8px}.speed-card strong{font-size:30px}
+      .ride-score{bottom:128px;right:11px;padding:8px}.ride-score strong{font-size:20px}
+      .hud-top{top:9px;left:9px;right:9px}.location-tag,.weather-tag{padding:7px 8px;font-size:7px}
+      .below{grid-template-columns:1fr 1fr;margin-top:10px}.feature:last-child{grid-column:span 2}.feature{padding:11px}
+      footer{gap:10px;flex-direction:column;padding:16px 0}
     }
-    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--white); flex:none; }
-    .brand-mark { width:32px; height:32px; position:relative; transform:rotate(45deg); border:2px solid var(--blue); box-shadow:0 0 16px #49c9ff55; }
-    .brand-mark:before { content:""; position:absolute; inset:6px; background:var(--orange); }
-    .brand-name { font:900 24px/1 var(--condensed); letter-spacing:2px; }
-    nav { display:flex; align-items:center; gap:30px; height:100%; }
-    nav a { height:100%; display:flex; align-items:center; color:#aaa7b9; text-decoration:none; text-transform:uppercase; font-size:11px; font-weight:800; letter-spacing:1.3px; position:relative; transition:color .2s; }
-    nav a:hover, nav a.active { color:var(--white); }
-    nav a.active:after { content:""; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--blue); box-shadow:0 0 12px var(--blue); }
-    .header-right { margin-left:auto; display:flex; align-items:center; gap:20px; }
-    .currency { font-size:12px; font-weight:800; color:#f6cb73; letter-spacing:.4px; display:flex; align-items:center; gap:8px; }
-    .coin { width:17px; height:17px; border:2px solid #ffd16b; border-radius:50%; display:grid; place-items:center; font-size:9px; color:#ffd16b; }
-    .profile { display:flex; align-items:center; gap:9px; color:#fff; font-weight:700; font-size:12px; }
-    .avatar { width:32px;height:32px;border-radius:50%;border:2px solid var(--violet);background:linear-gradient(145deg,#51c7ff,#6750b6 55%,#ff9661); box-shadow:0 0 14px #9c67ff55; }
-    .menu { display:none; color:#fff; background:none; border:0; font-size:24px; padding:8px; }
-    .hero { min-height:590px; position:relative; padding:76px clamp(22px,7vw,100px) 55px; display:flex; align-items:center; isolation:isolate; overflow:hidden; }
-    .hero:before { content:""; position:absolute; z-index:-2; inset:0; background:radial-gradient(ellipse at 75% 39%,#8d4fff 0%,transparent 34%),radial-gradient(ellipse at 90% 80%,#fe8750 0%,transparent 26%),linear-gradient(110deg,#16132a 8%,#262041 48%,#42305d 100%); }
-    .hero:after { content:""; position:absolute; z-index:-1; inset:0; opacity:.2; background-image:linear-gradient(0deg,transparent 95%,#fff 96%),linear-gradient(90deg,transparent 95%,#fff 96%); background-size:54px 54px; mask-image:linear-gradient(90deg,transparent 15%,#000 85%); }
-    .copy { width:min(440px,45%); position:relative; z-index:2; }
-    .eyebrow { color:var(--blue); font-size:10px; font-weight:800; letter-spacing:3px; text-transform:uppercase; display:flex; align-items:center; gap:9px; }
-    .eyebrow:before { content:""; width:24px; height:2px; background:var(--blue); box-shadow:0 0 10px var(--blue); }
-    h1 { margin:14px 0 13px; font:900 clamp(58px,7vw,82px)/.8 var(--condensed); letter-spacing:-2px; text-transform:uppercase; text-shadow:0 5px 35px #0e0a1c88; }
-    h1 span { color:var(--orange); display:block; }
-    .intro { max-width:365px; color:#d5d0e5; font-size:13px; line-height:1.8; margin:21px 0 26px; }
-    .hero-buttons { display:flex; align-items:center; gap:15px; flex-wrap:wrap; }
-    .primary { border:0; padding:0 27px; height:51px; color:#11121b; font:900 16px var(--condensed); letter-spacing:1.3px; text-transform:uppercase; background:linear-gradient(100deg,#59d6ff,#54b6ff 55%,#a783ff); box-shadow:0 8px 26px #45bfff55; clip-path:polygon(0 0,92% 0,100% 24%,100% 100%,8% 100%,0 76%); cursor:pointer; transition:transform .2s,filter .2s; }
-    .primary:hover { transform:translateY(-3px); filter:brightness(1.13); }
-    .text-button { color:#f5f2ff; background:none; border:0; cursor:pointer; text-transform:uppercase; letter-spacing:1px; font-size:10px; font-weight:800; padding:14px; }
-    .play-icon { display:inline-grid; place-items:center; width:17px;height:17px;border-radius:50%; border:1px solid #fff; margin-right:7px; font-size:8px; }
-    .stats { margin-top:42px; display:flex; align-items:center; gap:24px; }
-    .stat strong { display:block; font:700 22px var(--condensed); letter-spacing:.5px; }
-    .stat small { color:#aaa5c2; font-size:9px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
-    .stat-sep { height:28px; width:1px; background:#fff3; }
-    .art { position:absolute; right:-2%; top:1%; height:104%; width:66%; pointer-events:none; }
-    .moon { position:absolute; width:230px;height:230px; border-radius:50%; top:4%; right:19%; background:radial-gradient(circle at 35% 35%,#fff4d6,#ffba90 34%,#b856d3 69%,transparent 71%); opacity:.92; filter:drop-shadow(0 0 35px #e1a1ff88); }
-    .ring { position:absolute; width:560px;height:220px; top:19%; right:3%; border:1px solid #abdcff66; border-radius:50%; transform:rotate(-15deg); box-shadow:0 0 20px #9dd5ff22; }
-    .ring:before { content:""; position:absolute; width:8px;height:8px; border-radius:50%; background:#fff; box-shadow:0 0 20px 6px var(--blue); left:13%;top:20%; }
-    .island { position:absolute; width:600px;height:280px; right:4%; bottom:13%; border-radius:50%; transform:rotate(-8deg); background:linear-gradient(165deg,#88dfcb 0%,#3eae9d 24%,#266b75 53%,#222c4f 75%); clip-path:polygon(2% 46%,12% 25%,26% 18%,34% 4%,47% 19%,56% 13%,68% 28%,82% 25%,98% 43%,89% 68%,77% 76%,63% 88%,49% 80%,36% 95%,22% 78%,10% 70%); box-shadow:0 20px 50px #110c32; }
-    .island:before { content:""; position:absolute; inset:4% 4% 35%; background:linear-gradient(135deg,#d9e987,#5ed1aa 50%,#5197a4); clip-path:polygon(2% 46%,12% 25%,26% 18%,34% 4%,47% 19%,56% 13%,68% 28%,82% 25%,98% 43%,89% 68%,77% 76%,63% 88%,49% 80%,36% 95%,22% 78%,10% 70%); }
-    .island:after { content:""; position:absolute; left:8%; right:8%; bottom:3%; height:47%; background:repeating-linear-gradient(165deg,transparent 0 12px,#b772b9 13px 15px,transparent 16px 27px),linear-gradient(180deg,#403b74,#212440); clip-path:polygon(0 0,100% 0,91% 42%,76% 57%,64% 93%,49% 79%,31% 100%,19% 62%,5% 48%); opacity:.85; }
-    .waterfall { position:absolute; width:8px;height:140px; top:57%; left:60%; background:linear-gradient(#bffaff,#8c92ff,transparent); transform:rotate(-13deg); filter:drop-shadow(0 0 8px #8df1ff); }
-    .pine { position:absolute; width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:40px solid #173b4c; filter:drop-shadow(0 0 4px #b1f5c955); }
-    .pine:after { content:""; position:absolute; top:17px;left:-9px; width:18px;height:24px;background:#573c5e; }
-    .pine.p1 { top:49%; left:35%; transform:scale(.8); }.pine.p2 { top:47%;left:44%;transform:scale(1.1); }.pine.p3 { top:57%;left:74%;transform:scale(.75); }
-    .orb { position:absolute; width:8px;height:8px;border-radius:50%; background:#ffb361;box-shadow:0 0 15px 4px #ff8c56; animation:float 3s ease-in-out infinite; }
-    .orb.o1 { top:39%;right:19%; }.orb.o2 { top:59%;right:48%;animation-delay:1s; }.orb.o3 { top:27%;right:34%;animation-delay:1.6s; }
-    .character { position:absolute; bottom:10%; right:31%; width:110px;height:235px; filter:drop-shadow(0 8px 15px #10101caa); animation:float 4s ease-in-out infinite; }
-    .character .head { position:absolute; width:54px;height:62px;left:29px;top:8px;border-radius:42% 42% 35% 35%;background:linear-gradient(140deg,#f8c5a2,#b56c73); border:3px solid #332a55; z-index:3; }
-    .character .hair { position:absolute; z-index:4; left:24px;top:2px;width:62px;height:31px;border-radius:60% 70% 15% 12%;background:#79edff; transform:rotate(-9deg); }
-    .character .body { position:absolute; top:60px;left:17px;width:79px;height:95px; background:linear-gradient(115deg,#ffd05b,#ff804a 48%,#9f4fbd);clip-path:polygon(20% 0,76% 0,100% 25%,81% 100%,15% 96%,0 24%);border:2px solid #25213e; }
-    .character .arm { position:absolute; top:68px;left:4px;width:24px;height:90px;border-radius:16px;background:#f9ad8e;transform:rotate(15deg);z-index:2; }
-    .character .leg { position:absolute;top:143px;left:31px;width:27px;height:86px;background:linear-gradient(#302a58,#111a31);transform:rotate(4deg);border-radius:8px 8px 4px 4px; }
-    .character .leg.two { left:59px;transform:rotate(-6deg); }
-    .character .blade { position:absolute; top:40px;left:4px;width:7px;height:112px;background:linear-gradient(#efffff,#59dbff,#9d72ff);transform:rotate(32deg);box-shadow:0 0 17px #49d8ff; }
-    .hero-note { position:absolute;bottom:24px;right:7%;display:flex;align-items:center;gap:12px;color:#c5bdd7;font-size:9px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase; }
-    .live-dot { width:7px;height:7px;border-radius:50%;background:#ff715f;box-shadow:0 0 10px #ff715f; }
-    .below { padding:0 clamp(22px,7vw,100px) 52px; position:relative; z-index:2; margin-top:-1px; }
-    .gamebar { display:grid;grid-template-columns:1.2fr 1fr 1fr; gap:1px;background:var(--line);border:1px solid var(--line); }
-    .gamebar-card { background:#1b1929;padding:19px 23px;display:flex;align-items:center;gap:15px;min-height:84px; }
-    .iconbox { width:38px;height:38px;display:grid;place-items:center;flex:none;border:1px solid #9a72ff88;color:var(--violet);font-size:19px;background:#9c67ff12; }
-    .gamebar-card:first-child .iconbox { color:var(--orange);border-color:#ff9a4a88;background:#ff9a4a12; }
-    .gamebar-card strong { display:block;font:700 17px var(--condensed);letter-spacing:.5px;text-transform:uppercase; }
-    .gamebar-card span { display:block;color:#a8a4b8;font-size:10px;margin-top:3px; }
-    .section-heading { display:flex;align-items:end;justify-content:space-between;margin:43px 0 17px; }
-    .section-heading h2 { margin:0;font:800 31px/.95 var(--condensed);text-transform:uppercase;letter-spacing:.6px; }
-    .section-heading p { margin:6px 0 0;color:#9e9aad;font-size:11px; }
-    .section-heading a { color:var(--blue);font-size:10px;font-weight:800;letter-spacing:1px;text-decoration:none;text-transform:uppercase; }
-    .modes { display:grid;grid-template-columns:repeat(3,1fr);gap:13px; }
-    .mode-card { padding:19px 21px;min-height:122px;background:linear-gradient(130deg,#222135,#191827);border:1px solid #ffffff12;position:relative;cursor:pointer;transition:transform .2s,border-color .2s;overflow:hidden;text-align:left;color:var(--white); }
-    .mode-card:hover,.mode-card.selected { transform:translateY(-3px);border-color:#5cd0ff99; }
-    .mode-card.selected:after { content:"SELECTED";position:absolute;top:12px;right:13px;color:var(--blue);font-size:8px;font-weight:800;letter-spacing:1px; }
-    .mode-card:before { content:"";position:absolute;width:90px;height:90px;right:-12px;bottom:-28px;border-radius:50%;background:#7962ff22;filter:blur(8px); }
-    .mode-card h3 { margin:0 0 7px;font:800 23px var(--condensed);text-transform:uppercase; }
-    .mode-card p { margin:0;color:#a9a6ba;font-size:10px; }
-    .mode-meta { margin-top:16px;display:flex;gap:14px;color:#ddd9ea;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px; }
-    .mode-meta span:first-child { color:var(--orange); }
-    .news-grid { display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:13px; }
-    .news-card { min-height:156px; padding:17px;display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden;background:linear-gradient(140deg,#413a70,#25233e 65%,#241c2f); }
-    .news-card:before { content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 73% 10%,#68d7ff88,transparent 35%),linear-gradient(130deg,transparent 33%,#ff9b4a55 34%,transparent 60%);opacity:.7; }
-    .news-card:nth-child(2):before { background:radial-gradient(ellipse at 80% 30%,#ff9a4a99,transparent 27%),linear-gradient(145deg,#413269,#27223f 70%); }
-    .news-card:nth-child(3):before { background:radial-gradient(ellipse at 60% 25%,#72e9d088,transparent 33%),linear-gradient(135deg,#1d514d,#25223d 70%); }
-    .news-card > * { position:relative; }
-    .tag { font-size:8px;font-weight:800;letter-spacing:1.4px;color:var(--blue);text-transform:uppercase; }
-    .news-card h3 { margin:8px 0 4px;font:800 22px/.98 var(--condensed);text-transform:uppercase; }
-    .news-card p { margin:0;color:#c0bbd0;font-size:9px; }
-    footer { border-top:1px solid #ffffff0f;color:#797688;padding:21px clamp(22px,7vw,100px);font-size:9px;display:flex;justify-content:space-between;letter-spacing:.5px; }
-    .toast { position:fixed; z-index:10; bottom:23px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; padding:12px 19px; background:#232136;border:1px solid #56d3ff88;box-shadow:0 8px 35px #0008;color:#fff;font-size:12px;font-weight:700;transition:.25s; }
-    .toast.show { transform:translate(-50%,0);opacity:1; }
-    .view { display:none; }.view.active { display:block; }
-    .subpage { min-height:75vh;padding:54px clamp(22px,7vw,100px); }
-    .subpage h1 { font-size:68px;line-height:.9; }
-    .subpage-head { display:flex;align-items:end;justify-content:space-between;margin-bottom:26px; }
-    .shop-tools { display:flex;gap:9px; }
-    .filter { border:1px solid #ffffff20;background:#211f30;color:#bbb8cb;padding:10px 15px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;cursor:pointer; }
-    .filter.active { border-color:var(--blue);color:var(--blue); }
-    .shop-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:14px; }
-    .shop-item { position:relative;overflow:hidden;background:#201e2e;border:1px solid #ffffff10; }
-    .item-art { height:205px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 46%,#63508c,#27253f 63%,#1d1b2a); }
-    .item-art:before { content:"";position:absolute;width:112px;height:112px;border-radius:50%;border:1px solid #d5bcff55;box-shadow:0 0 35px #9e63ff44; }
-    .item-glyph { font-size:76px;filter:drop-shadow(0 10px 14px #05040c88);position:relative; }
-    .item-info { padding:14px; }.item-info small {color:var(--blue);font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;}.item-info h3 {font:700 19px var(--condensed);text-transform:uppercase;margin:5px 0 11px;}.item-buy {display:flex;justify-content:space-between;align-items:center;}.item-price {font-size:11px;font-weight:800;color:#ffd16b;}.buy {border:1px solid #ffffff33;background:transparent;color:#fff;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:8px 13px;cursor:pointer;}.buy:hover {background:#fff;color:#161522;}
-    .leaderboard {width:100%;border-collapse:collapse;max-width:780px;background:#1b1928;}.leaderboard th,.leaderboard td {padding:16px 20px;text-align:left;border-bottom:1px solid #ffffff10;font-size:12px;}.leaderboard th {color:#8e8a9f;font-size:9px;text-transform:uppercase;letter-spacing:1px;}.leaderboard td:first-child {color:var(--orange);font-weight:800;}.player-cell {display:flex;align-items:center;gap:10px;font-weight:700;}.mini-avatar {width:28px;height:28px;border-radius:50%;background:linear-gradient(130deg,#4dcfff,#9b64ff,#ff994a);}
-    .profile-card {display:flex;align-items:center;gap:20px;padding:24px;background:#211f31;max-width:500px;border:1px solid #ffffff12;margin-bottom:24px;}.profile-card .avatar {width:68px;height:68px;}.profile-card h3 {font:800 25px var(--condensed);margin:0 0 4px;}.profile-card p {color:#a7a3b8;font-size:11px;margin:0;}
-    .arena-overlay { position:fixed;inset:0;z-index:20;background:#10121a;display:flex;flex-direction:column; }
-    .arena-overlay[hidden] { display:none; }
-    .arena-top { height:60px;flex:none;display:flex;align-items:center;gap:18px;padding:0 22px;background:#151522;border-bottom:1px solid #ffffff16; }
-    .arena-top .brand-name { font-size:19px; }
-    .arena-exit { color:#d5d0e5;background:#282638;border:1px solid #ffffff20;padding:9px 13px;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer; }
-    .arena-mode { color:#a9a5bb;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase; }
-    .arena-counts { margin-left:auto;display:flex;align-items:center;gap:20px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px; }
-    .arena-counts strong { color:var(--blue);font-size:15px;margin-left:5px; }
-    .arena-counts .kill-count strong { color:var(--orange); }
-    .arena-stage { position:relative;flex:1;min-height:0;overflow:hidden;background:#1f3036; }
-    #arenaCanvas { position:absolute;inset:0;width:100%;height:100%;touch-action:none; }
-    .arena-health { position:absolute;left:20px;bottom:18px;width:min(270px,38vw);padding:11px 13px;background:#10111dc9;border:1px solid #ffffff1a;backdrop-filter:blur(8px); }
-    .arena-health-row { display:flex;justify-content:space-between;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;margin-bottom:6px; }
-    .arena-health-row + .arena-health-row { margin-top:9px; }
-    .meter {height:7px;background:#ffffff20;overflow:hidden}.meter span {display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff785c,#ffad61);transition:width .15s}.meter.shield span {background:linear-gradient(90deg,#4cbeff,#8b8bff)}
-    .arena-weapon { position:absolute;right:20px;bottom:18px;padding:11px 15px;background:#10111dc9;border:1px solid #ffffff1a;backdrop-filter:blur(8px);text-align:right; }
-    .arena-weapon strong {display:block;font:800 18px var(--condensed);text-transform:uppercase}.arena-weapon span{font-size:9px;color:#b8b3c9}
-    .arena-instructions { position:absolute;top:15px;left:50%;transform:translateX(-50%);padding:8px 13px;color:#e5e0f2;background:#10111d99;border:1px solid #ffffff15;font-size:9px;letter-spacing:.4px;white-space:nowrap;pointer-events:none; }
-    .arena-instructions b {color:var(--blue)}
-    .arena-toast {position:absolute;top:52px;left:50%;transform:translateX(-50%);padding:8px 14px;background:#151522dd;border:1px solid #8e7bff;color:#fff;font-size:10px;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none}
-    .arena-toast.show {opacity:1}
-    .arena-touch {display:none;position:absolute;inset:0;pointer-events:none}
-    .stick {position:absolute;left:20px;bottom:25px;width:112px;height:112px;border-radius:50%;border:1px solid #ffffff44;background:#14142688;pointer-events:auto;touch-action:none}
-    .stick-knob {position:absolute;left:34px;top:34px;width:44px;height:44px;border-radius:50%;background:#a7a3bfaa;border:1px solid #fff8;pointer-events:none}
-    .touch-actions {position:absolute;right:17px;bottom:25px;display:grid;grid-template-columns:58px 58px;gap:8px;pointer-events:auto}
-    .touch-actions button {height:52px;border:1px solid #ffffff66;background:#171629cc;color:#fff;font-size:9px;font-weight:900;letter-spacing:.5px;touch-action:none}
-    .touch-actions .fire {grid-row:span 2;height:112px;background:#47bfffbb;color:#10121a}
-    .arena-result {position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#080812aa;backdrop-filter:blur(5px)}
-    .arena-result[hidden] {display:none}
-    .result-card {width:min(390px,calc(100% - 36px));padding:29px;text-align:center;background:#1b1929;border:1px solid #70d7ff88;box-shadow:0 18px 70px #0008}
-    .result-card .eyebrow {justify-content:center}.result-card h2 {font:900 50px/.9 var(--condensed);margin:15px 0}.result-card p {font-size:12px;color:#b8b3ca;margin-bottom:22px}
-    .result-actions {display:flex;justify-content:center;gap:9px}
-    .arena-quit {height:51px;padding:0 16px;color:#e2deed;background:#2c293d;border:1px solid #ffffff22;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}
-    @media (max-width:640px) {
-      .arena-top {height:52px;padding:0 12px;gap:10px}.arena-top .brand-name{font-size:16px}.arena-top .brand-mark{width:20px;height:20px}.arena-exit{padding:8px;font-size:8px}
-      .arena-counts {gap:8px;font-size:8px}.arena-counts strong{font-size:12px}.arena-mode{display:none}
-      .arena-instructions{top:10px;font-size:8px;padding:7px 8px;max-width:calc(100% - 24px);overflow:hidden}
-      .arena-health{left:10px;bottom:12px;width:145px;padding:8px}.arena-weapon{right:10px;bottom:12px;padding:8px 10px}.arena-weapon strong{font-size:14px}
-      .arena-touch{display:block}.stick{left:12px;bottom:74px;width:100px;height:100px}.stick-knob{left:30px;top:30px;width:38px;height:38px}
-      .touch-actions{right:12px;bottom:74px;grid-template-columns:49px 49px;gap:6px}.touch-actions button{height:44px;font-size:8px}.touch-actions .fire{height:94px}
-      .arena-toast{top:40px}
-    }
-    @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-9px); } }
-    @media (max-width:900px) {
-      header {gap:23px;padding:0 24px;} nav {gap:17px;} nav a {font-size:9px;}
-      .hero {min-height:550px;padding-left:6vw;} .art {right:-20%;width:77%;opacity:.9}.copy {width:47%}.moon {right:20%;width:180px;height:180px}
-      .below {padding-left:6vw;padding-right:6vw}.gamebar-card {padding:15px}
-      .shop-grid {grid-template-columns:repeat(2,1fr)}
-    }
-    @media (max-width:640px) {
-      header {height:64px;padding:0 17px;gap:0}.brand-name{font-size:21px}.brand-mark{width:26px;height:26px}
-      .menu {display:block;margin-left:auto}.header-right {margin-left:12px;gap:10px}.profile span,.currency span:last-child{display:none}.currency{font-size:0}.currency .coin{font-size:9px}
-      nav {display:none;position:absolute;top:63px;left:0;right:0;height:auto;padding:12px 19px 17px;background:#151421;border-bottom:1px solid #ffffff16;justify-content:space-between;gap:5px}
-      nav.open {display:flex} nav a {height:38px;font-size:8px;letter-spacing:.8px}nav a.active:after{bottom:-2px}
-      .hero {min-height:690px;align-items:flex-start;padding:57px 22px 35px}.copy{width:100%;}.eyebrow{font-size:9px}h1{font-size:72px;margin-top:16px}.intro{max-width:330px;font-size:12px;margin:18px 0}.stats{margin-top:24px;gap:17px}
-      .art {top:36%;right:-30%;width:125%;height:65%;opacity:.78}.island{width:470px;height:210px;right:4%;bottom:16%}.moon{width:140px;height:140px;top:3%;right:23%}.ring{width:360px;height:140px;right:6%;top:15%}.character{right:33%;bottom:14%;transform:scale(.75);transform-origin:bottom}
-      .hero-note{bottom:14px;right:20px;font-size:8px}
-      .below{padding:0 17px 38px}.gamebar{grid-template-columns:1fr}.gamebar-card{min-height:70px;padding:12px 16px}.iconbox{width:34px;height:34px}
-      .section-heading{margin-top:34px}.section-heading h2{font-size:28px}.modes{grid-template-columns:1fr;gap:9px}.mode-card{min-height:104px}
-      .news-grid{grid-template-columns:1fr 1fr}.news-card:first-child{grid-column:span 2}.news-card{min-height:135px;padding:14px}
-      footer{padding:18px;gap:12px;flex-direction:column}
-      .subpage{padding:38px 18px;min-height:80vh}.subpage-head{align-items:flex-start;gap:14px;flex-direction:column}.subpage h1{font-size:55px}.shop-grid{gap:9px}.item-art{height:150px}.item-glyph{font-size:60px}.item-info{padding:11px}.item-info h3{font-size:17px}.filter{padding:8px 10px;font-size:8px}
-      .leaderboard th,.leaderboard td{padding:12px 8px;font-size:10px}.leaderboard th{font-size:8px}.profile-card{padding:16px}
-    }
+    @media(max-height:700px) and (min-width:721px){.ride-panel,#rideCanvas{min-height:400px}.garage{gap:10px}.bike-choice{padding:6px}.bike-thumb{height:34px}}
   </style>
 </head>
 <body>
-  <div class="shell">
+  <div class="wrap">
     <header>
-      <a class="brand" href="#" data-page="home" aria-label="Riftbound home"><span class="brand-mark"></span><span class="brand-name">RIFTBOUND</span></a>
-      <button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
-      <nav aria-label="Main navigation">
-        <a class="active" href="#" data-page="home">Home</a><a href="#" data-page="play">Play</a><a href="#" data-page="shop">Item Shop</a><a href="#" data-page="news">News</a><a href="#" data-page="leaderboard">Leaderboard</a>
-      </nav>
-      <div class="header-right">
-        <div class="currency"><span class="coin">✦</span><span id="balance">2,450</span></div>
-        <a class="profile" href="#" data-page="profile"><span class="avatar"></span><span>NovaPilot</span></a>
-      </div>
+      <a class="brand" href="#" aria-label="Volt City home"><span class="mark"></span>VOLT CITY</a>
+      <nav aria-label="Main navigation"><a href="#ride" class="active">Ride</a><a href="#garage">Garage</a><a href="#guide">Controls</a></nav>
+      <div class="header-meta"><span class="online"><i></i> OPEN ROAD</span><button class="audio-toggle" id="audioToggle" aria-pressed="false">♪ SOUND ON</button></div>
     </header>
     <main>
-      <section class="view active" id="home">
-        <section class="hero">
-          <div class="copy">
-            <div class="eyebrow">Season 04 · Into the Rift</div>
-            <h1>Drop into<br><span>the unknown</span></h1>
-            <p class="intro">One island. A hundred rivals. Make your mark in the ever-shifting wilds of the Skybreak Archipelago.</p>
-            <div class="hero-buttons"><button class="primary" data-action="play">▶&nbsp; Play now</button><button class="text-button" data-action="trailer"><span class="play-icon">▶</span> Watch trailer</button></div>
-            <div class="stats"><div class="stat"><strong>100</strong><small>Players per match</small></div><div class="stat-sep"></div><div class="stat"><strong>03</strong><small>Ways to drop</small></div><div class="stat-sep"></div><div class="stat"><strong>∞</strong><small>Ways to play</small></div></div>
+      <div class="intro-row">
+        <div><div class="kicker">Electric coast · free ride</div><h1>Own the <span>afterglow.</span></h1></div>
+        <p class="intro-copy">Catch the breeze and cruise a sunlit coast city. Pick your ride, hit the throttle, and find your own line through the palms.</p>
+      </div>
+      <section class="game-layout" id="ride">
+        <aside class="garage" id="garage">
+          <div class="panel-heading"><h2>Your garage</h2><span class="tiny-label">03 RIDES</span></div>
+          <div class="bike-list" id="bikeList" aria-label="Choose a bike"></div>
+          <div class="separator"></div>
+          <div class="garage-details">
+            <div class="performance">
+              <div class="detail-row"><span>Top speed</span><span id="topSpeed">68 MPH</span></div>
+              <div class="stat-line"><span id="speedStat" style="width:72%"></span></div>
+              <div class="detail-row" style="margin-top:10px"><span>Acceleration</span><span id="accelStatText">QUICK</span></div>
+              <div class="stat-line"><span id="accelStat" style="width:78%"></span></div>
+            </div>
+            <div class="paint-box"><div class="detail-row"><span>Frame color</span><span class="tiny-label">PICK A SHADE</span></div><div class="paint-row" id="paintRow"></div></div>
           </div>
-          <div class="art" aria-hidden="true">
-            <div class="moon"></div><div class="ring"></div><div class="island"><i class="waterfall"></i><i class="pine p1"></i><i class="pine p2"></i><i class="pine p3"></i></div>
-            <div class="character"><i class="hair"></i><i class="head"></i><i class="body"></i><i class="arm"></i><i class="leg"></i><i class="leg two"></i><i class="blade"></i></div>
-            <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+          <div class="garage-footer"><span>BUILD <strong id="bikeBuild">VOLT SPRINT</strong></span><span>EST. 2025</span></div>
+        </aside>
+        <div>
+          <div class="ride-panel">
+            <canvas id="rideCanvas" aria-label="Interactive electric motorcycle city ride"></canvas>
+            <canvas id="bike3dCanvas" aria-label="3D rider and electric bike performing wheelies"></canvas>
+            <div class="game-hud">
+              <div class="hud-top"><div class="location-tag"><b>●</b>&nbsp; SUNSHORE CITY &nbsp; / &nbsp; COAST ROAD</div><div class="weather-tag">☀ &nbsp; 84° &nbsp; GOLDEN HOUR</div></div>
+              <div class="speed-card"><strong id="speedReadout">00<small>MPH</small></strong><span>BATTERY <b id="batteryReadout">100%</b></span></div>
+              <div class="ride-score"><strong id="scoreReadout">0</strong><span>RIDE SCORE</span></div>
+              <div class="toast" id="rideToast" role="status" aria-live="polite"></div>
+            </div>
+            <div class="start-screen" id="startScreen"><div class="start-content"><div class="tiny-label">SUNSHORE CITY IS YOURS</div><h2>Find your<br>own line.</h2><p>Hit the road. The coast is calling.</p><button class="start-button" id="startRide">▶ &nbsp; Start your ride</button></div></div>
+            <div class="touch-controls">
+              <div class="touch-stick" id="moveStick" aria-label="Steering joystick"><div class="stick-knob"></div></div>
+              <div class="touch-buttons">
+                <button type="button" data-touch="brake">BRAKE</button><button type="button" data-touch="wheelie">WHEELIE</button>
+                <button type="button" class="touch-throttle" data-touch="throttle">GO</button>
+                <button type="button" data-touch="trick">TRICK</button><button type="button" data-touch="camera">CAM</button>
+              </div>
+            </div>
           </div>
-          <div class="hero-note"><i class="live-dot"></i> The rift is open · v4.2.0</div>
-        </section>
-        <div class="below">
-          <div class="gamebar">
-            <div class="gamebar-card"><div class="iconbox">⌖</div><div><strong>Skybreak Archipelago</strong><span>Explore a world in flux</span></div></div>
-            <div class="gamebar-card"><div class="iconbox">⚡</div><div><strong>Rift surge incoming</strong><span>New event starts in 02:14:38</span></div></div>
-            <div class="gamebar-card"><div class="iconbox">♢</div><div><strong>Season 04: Afterlight</strong><span>42 days left to earn rewards</span></div></div>
-          </div>
-          <div class="section-heading"><div><h2>Choose your drop</h2><p>Every legend starts somewhere.</p></div><a href="#" data-page="play">All modes&nbsp; ↗</a></div>
-          <div class="modes">
-            <button class="mode-card selected" data-mode="Solo"><h3>Solo</h3><p>Trust your instincts. Be the last one standing.</p><div class="mode-meta"><span>1 PLAYER</span><span>FREE FOR ALL</span></div></button>
-            <button class="mode-card" data-mode="Duos"><h3>Duos</h3><p>Two pilots, one shot at making it out.</p><div class="mode-meta"><span>2 PLAYERS</span><span>TEAM UP</span></div></button>
-            <button class="mode-card" data-mode="Squads"><h3>Squads</h3><p>Build your crew. Own the whole island.</p><div class="mode-meta"><span>4 PLAYERS</span><span>STAY TOGETHER</span></div></button>
-          </div>
-          <div class="section-heading"><div><h2>From the frontier</h2><p>Fresh intel from the island.</p></div><a href="#" data-page="news">View all news&nbsp; ↗</a></div>
-          <div class="news-grid">
-            <article class="news-card"><span class="tag">New season · 03.14</span><h3>Afterlight has arrived</h3><p>A strange new energy is changing everything.</p></article>
-            <article class="news-card"><span class="tag">Island report</span><h3>Where the wild grows</h3><p>Three new places to make your own.</p></article>
-            <article class="news-card"><span class="tag">Community</span><h3>Show us your style</h3><p>Meet this month's featured pilots.</p></article>
+          <div class="ride-controls" id="guide">
+            <div class="control-legend"><span><i class="keycap">W</i>THROTTLE</span><span><i class="keycap">A</i><i class="keycap">D</i>STEER</span><span><i class="keycap">SPACE</i>WHEELIE</span><span><i class="keycap">X</i>TRICK</span><span><i class="keycap">C</i>CAMERA</span></div>
+            <div class="action-group"><button class="action-button" id="wheelieButton">↑ &nbsp; Wheelie</button><button class="action-button" id="trickButton">✦ &nbsp; Trick</button><button class="action-button" id="cameraButton">◉ &nbsp; Third person</button></div>
           </div>
         </div>
       </section>
-      <section class="view" id="play"><div class="subpage"><div class="eyebrow">Choose your drop</div><h1>Find your<br><span>fireteam</span></h1><p class="intro">Pick a mode, gather your crew, and get ready to jump. 100 pilots enter. Only one legend leaves.</p><div class="section-heading"><div><h2>Battle Royale</h2><p>Last team standing wins.</p></div></div><div class="modes"><button class="mode-card selected" data-mode="Solo"><h3>Solo</h3><p>Trust your instincts. Be the last one standing.</p><div class="mode-meta"><span>1 PLAYER</span><span>100 PILOTS</span></div></button><button class="mode-card" data-mode="Duos"><h3>Duos</h3><p>Two pilots, one shot at making it out.</p><div class="mode-meta"><span>2 PLAYERS</span><span>50 TEAMS</span></div></button><button class="mode-card" data-mode="Squads"><h3>Squads</h3><p>Build your crew. Own the whole island.</p><div class="mode-meta"><span>4 PLAYERS</span><span>25 TEAMS</span></div></button></div><div style="margin-top:25px"><button class="primary" data-action="play">▶&nbsp; Queue up</button></div></div></section>
-      <section class="view" id="shop"><div class="subpage"><div class="subpage-head"><div><div class="eyebrow">Make it yours</div><h1>Item <span>shop</span></h1><p class="intro">Fresh looks for the next big drop. New gear rotates every day.</p></div><div class="shop-tools"><button class="filter active" data-filter="All">All items</button><button class="filter" data-filter="Outfit">Outfits</button><button class="filter" data-filter="Gear">Gear</button></div></div><div class="shop-grid" id="shopGrid"></div></div></section>
-      <section class="view" id="news"><div class="subpage"><div class="eyebrow">What's happening</div><h1>Frontier <span>dispatch</span></h1><p class="intro">Latest updates, stories, and signals from across the archipelago.</p><div class="news-grid" style="margin-top:30px"><article class="news-card"><span class="tag">New season · 03.14</span><h3>Afterlight has arrived</h3><p>A strange new energy is changing everything.</p></article><article class="news-card"><span class="tag">Island report</span><h3>Where the wild grows</h3><p>Three new places to make your own.</p></article><article class="news-card"><span class="tag">Community</span><h3>Show us your style</h3><p>Meet this month's featured pilots.</p></article></div></div></section>
-      <section class="view" id="leaderboard"><div class="subpage"><div class="eyebrow">Season 04 · Global</div><h1>Top <span>pilots</span></h1><p class="intro">The legends making the island look easy.</p><table class="leaderboard"><thead><tr><th>Rank</th><th>Pilot</th><th>Elims</th><th>Wins</th><th>Score</th></tr></thead><tbody><tr><td>#01</td><td><span class="player-cell"><i class="mini-avatar"></i>NovaPilot</span></td><td>1,284</td><td>96</td><td>24,850</td></tr><tr><td>#02</td><td><span class="player-cell"><i class="mini-avatar" style="background:linear-gradient(130deg,#ff9a4a,#ed5b91)"></i>SolarFlare</span></td><td>1,102</td><td>82</td><td>22,140</td></tr><tr><td>#03</td><td><span class="player-cell"><i class="mini-avatar" style="background:linear-gradient(130deg,#65e1b4,#517cff)"></i>moss.exe</span></td><td>998</td><td>77</td><td>19,670</td></tr><tr><td>#04</td><td><span class="player-cell"><i class="mini-avatar" style="background:linear-gradient(130deg,#ff7c72,#ffcf61)"></i>RiftRunner</span></td><td>924</td><td>61</td><td>18,320</td></tr><tr><td>#05</td><td><span class="player-cell"><i class="mini-avatar" style="background:linear-gradient(130deg,#bb8cff,#5fcfff)"></i>byteBandit</span></td><td>843</td><td>58</td><td>16,940</td></tr></tbody></table></div></section>
-      <section class="view" id="profile"><div class="subpage"><div class="eyebrow">Pilot card</div><h1>Your <span>legend</span></h1><div class="profile-card" style="margin-top:28px"><span class="avatar"></span><div><h3>NovaPilot</h3><p>Riftbound since Season 01 · Level 42</p></div></div><div class="gamebar" style="max-width:600px"><div class="gamebar-card"><div><strong>18</strong><span>Victory drops</span></div></div><div class="gamebar-card"><div><strong>1,284</strong><span>Eliminations</span></div></div><div class="gamebar-card"><div><strong>Top 2%</strong><span>Season ranking</span></div></div></div><div class="section-heading"><div><h2>Current loadout</h2><p>Ready for anything.</p></div><a href="#" data-page="shop">Customize ↗</a></div><div class="shop-grid" style="max-width:600px"><div class="shop-item"><div class="item-art"><span class="item-glyph">🧑‍🚀</span></div><div class="item-info"><small>Outfit equipped</small><h3>Nova Vanguard</h3></div></div><div class="shop-item"><div class="item-art"><span class="item-glyph">⚔️</span></div><div class="item-info"><small>Pickaxe equipped</small><h3>Prism Edge</h3></div></div></div></div></section>
+      <section class="below" aria-label="Game features">
+        <div class="feature"><div class="feature-icon">↗</div><div><strong>Coast to causeway</strong><span>Keep riding. See where the road takes you.</span></div></div>
+        <div class="feature"><div class="feature-icon">ϟ</div><div><strong>All electric</strong><span>Instant torque. A little less noise.</span></div></div>
+        <div class="feature"><div class="feature-icon">✦</div><div><strong>Make it yours</strong><span>Pick your bike and choose its color.</span></div></div>
+      </section>
     </main>
-    <footer><span>© 2025 RIFTBOUND STUDIOS · ALL PILOTS WELCOME</span><span>PLAY FAIR · LOOK OUT FOR YOUR CREW</span></footer>
+    <footer><span>VOLT CITY · SUNSHORE FREE RIDE</span><span>FICTIONAL BIKES · MADE FOR THE OPEN ROAD</span></footer>
   </div>
-  <section class="arena-overlay" id="arenaOverlay" aria-label="Riftbound battle arena" hidden>
-    <div class="arena-top">
-      <button class="arena-exit" id="quitArena">← Leave</button>
-      <a class="brand" href="#" aria-label="Riftbound"><span class="brand-mark"></span><span class="brand-name">RIFTBOUND</span></a>
-      <span class="arena-mode" id="arenaMode">Solo · Skybreak</span>
-      <div class="arena-counts"><span>Alive<strong id="aliveCount">13</strong></span><span class="kill-count">Elims<strong id="killCount">0</strong></span></div>
-    </div>
-    <div class="arena-stage">
-      <canvas id="arenaCanvas" aria-label="Top-down battle arena"></canvas>
-      <div class="arena-instructions"><b>WASD</b> move · <b>Mouse</b> aim · <b>Click / Space</b> fire · <b>R</b> reload · <b>Q</b> heal · <b>E</b> loot</div>
-      <div class="arena-toast" id="arenaToast" role="status"></div>
-      <div class="arena-health">
-        <div class="arena-health-row"><span>Health</span><span id="healthText">100</span></div><div class="meter"><span id="healthBar"></span></div>
-        <div class="arena-health-row"><span>Shield</span><span id="shieldText">50</span></div><div class="meter shield"><span id="shieldBar"></span></div>
-      </div>
-      <div class="arena-weapon"><strong id="weaponName">Pulse rifle</strong><span id="ammoText">30 / 90 · Q medkit</span></div>
-      <div class="arena-touch">
-        <div class="stick" id="moveStick" aria-label="Movement joystick"><div class="stick-knob"></div></div>
-        <div class="touch-actions">
-          <button type="button" data-touch="reload">Reload</button><button type="button" data-touch="heal">Heal</button>
-          <button type="button" class="fire" data-touch="fire">FIRE</button>
-          <button type="button" data-touch="loot">Loot</button><button type="button" data-touch="move">Sprint</button>
-        </div>
-      </div>
-      <div class="arena-result" id="arenaResult" hidden>
-        <div class="result-card"><div class="eyebrow">Match complete</div><h2 id="resultTitle">Victory Royale</h2><p id="resultCopy">You outlasted the island.</p><div class="result-actions"><button class="primary" id="rematch">▶&nbsp; Play again</button><button class="arena-quit" id="resultQuit">Leave</button></div></div>
-      </div>
-    </div>
-  </section>
-  <div class="toast" role="status" aria-live="polite"></div>
-  <script src="arena.js"></script>
-  <script>
-    const inventory = [
-      {name:"Nova Vanguard", type:"Outfit", price:1200, icon:"🧑‍🚀", rare:"Legendary"},
-      {name:"Solar Drift", type:"Outfit", price:950, icon:"🦊", rare:"Epic"},
-      {name:"Prism Edge", type:"Gear", price:650, icon:"⚔️", rare:"Rare"},
-      {name:"Cloud Hopper", type:"Gear", price:500, icon:"🛹", rare:"Rare"},
-      {name:"Starbound", type:"Outfit", price:1100, icon:"👩‍🚀", rare:"Epic"},
-      {name:"Pocket Comet", type:"Gear", price:400, icon:"☄️", rare:"Uncommon"},
-      {name:"Mossback", type:"Outfit", price:850, icon:"🐸", rare:"Epic"},
-      {name:"Riftwing", type:"Gear", price:700, icon:"🪽", rare:"Rare"}
-    ];
-    let balance = 2450;
-    let selectedMode = "Solo";
-    const toast = document.querySelector(".toast");
-    let toastTimer;
-    function notify(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
-    }
-    function showPage(page) {
-      if (page === "profile") page = "profile";
-      document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === page));
-      document.querySelectorAll("nav a").forEach(link => link.classList.toggle("active", link.dataset.page === page));
-      document.querySelector("nav").classList.remove("open");
-      document.querySelector(".menu").setAttribute("aria-expanded", "false");
-      window.scrollTo({top:0, behavior:"smooth"});
-      if (page === "shop") renderShop("All");
-    }
-    function renderShop(filter) {
-      const grid = document.getElementById("shopGrid");
-      if (!grid) return;
-      grid.innerHTML = "";
-      inventory.filter(item => filter === "All" || item.type === filter).forEach(item => {
-        const card = document.createElement("article");
-        card.className = "shop-item";
-        card.innerHTML = `<div class="item-art"><span class="item-glyph">${item.icon}</span></div><div class="item-info"><small>${item.rare} · ${item.type}</small><h3>${item.name}</h3><div class="item-buy"><span class="item-price">✦ ${item.price}</span><button class="buy" data-buy="${item.name}">Get item</button></div></div>`;
-        grid.append(card);
-      });
-    }
-    document.addEventListener("click", event => {
-      const link = event.target.closest("[data-page]");
-      if (link) {
-        event.preventDefault();
-        showPage(link.dataset.page);
-      }
-      const mode = event.target.closest("[data-mode]");
-      if (mode) {
-        selectedMode = mode.dataset.mode;
-        document.querySelectorAll(".mode-card").forEach(card => card.classList.toggle("selected", card.dataset.mode === selectedMode));
-      }
-      const action = event.target.closest("[data-action]");
-      if (action) {
-        if (action.dataset.action === "play") RiftboundArena.start(selectedMode);
-        else notify("Season 04 cinematic — coming soon.");
-      }
-      const filter = event.target.closest("[data-filter]");
-      if (filter) {
-        document.querySelectorAll(".filter").forEach(button => button.classList.toggle("active", button === filter));
-        renderShop(filter.dataset.filter);
-      }
-      const buy = event.target.closest("[data-buy]");
-      if (buy) {
-        const item = inventory.find(entry => entry.name === buy.dataset.buy);
-        if (balance < item.price) { notify("Not enough Rift Coins for that item."); return; }
-        balance -= item.price;
-        document.getElementById("balance").textContent = balance.toLocaleString();
-        buy.textContent = "Owned";
-        buy.disabled = true;
-        notify(`${item.name} added to your locker.`);
-      }
-    });
-    document.querySelector(".menu").addEventListener("click", event => {
-      const nav = document.querySelector("nav");
-      const open = nav.classList.toggle("open");
-      event.currentTarget.setAttribute("aria-expanded", String(open));
-    });
-  </script>
+  <script src="ride.js"></script>
 </body>
 </html>
