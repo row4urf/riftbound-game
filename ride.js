@@ -5,15 +5,15 @@
   const gl = bikeCanvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false });
   const panel = document.querySelector(".ride-panel");
   const bikes = [
-    { name: "Volt Sprint", tag: "NIMBLE / 68 MPH", top: 68, accel: 84, color: "#ff784f", frame: "#ff784f" },
+    { name: "Volt Sprint", tag: "NIMBLE / 68 MPH", top: 68, accel: 84, color: "#7650d7", frame: "#7650d7" },
     { name: "Coast Runner", tag: "BALANCED / 76 MPH", top: 76, accel: 73, color: "#41bdb0", frame: "#41bdb0" },
     { name: "Night Current", tag: "POWER / 88 MPH", top: 88, accel: 67, color: "#8069cf", frame: "#8069cf" }
   ];
-  const paints = ["#ff784f", "#41bdb0", "#f2c65d", "#8069cf", "#263636", "#f3eee1"];
+  const paints = ["#7650d7", "#ff784f", "#41bdb0", "#f2c65d", "#263636", "#f3eee1"];
   const state = {
     running: false, last: 0, time: 0, width: 1, height: 1, dpr: 1,
     speed: 0, maxSpeed: 76, x: 0, steer: 0, throttle: false, braking: false,
-    wheelie: false, camera: "third", progress: 0, score: 0, battery: 100,
+    wheelie: true, camera: "third", scene: "stunt", progress: 0, score: 0, battery: 100,
     trickTime: 0, trickDone: false, trickRotation: 0, trickLift: 0,
     paint: paints[0], bikeIndex: 0, keys: new Set(), touchSteer: 0, sound: true,
     audio: null, toastTimer: 0, boost: false, tokenDistance: 210, sway: 0
@@ -113,6 +113,20 @@
     addTriangle(a, c, d, color);
   }
 
+  function addBox(center, size, color) {
+    const [x, y, z] = center;
+    const [w, h, d] = size;
+    const x0 = x - w / 2, x1 = x + w / 2;
+    const y0 = y - h / 2, y1 = y + h / 2;
+    const z0 = z - d / 2, z1 = z + d / 2;
+    addQuad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], color);
+    addQuad([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], color);
+    addQuad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], color);
+    addQuad([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], color);
+    addQuad([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], color);
+    addQuad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], color);
+  }
+
   function addSphere(center, radii, color, slices = 12, bands = 8) {
     for (let lat = 0; lat < bands; lat++) {
       const a1 = -Math.PI / 2 + lat / bands * Math.PI;
@@ -186,8 +200,7 @@
     const paint = state.paint;
     const dark = "#273331";
     const metal = "#b9c9b9";
-    const skin = "#d99b76";
-    const cloth = "#33464a";
+    const skin = "#d5a17f";
     const rear = [0, .39, 0], front = [2.03, .39, 0];
     addWheel(rear, paint);
     addWheel(front, paint);
@@ -200,6 +213,8 @@
     ];
     frame.forEach(([ax, ay, az, bx, by, bz], index) =>
       addCylinder([ax, ay, az], [bx, by, bz], index < 4 ? .047 : .035, index < 4 ? paint : metal));
+    addBox([.99, .75, 0], [.53, .59, .38], paint);
+    addBox([1.01, .77, .2], [.22, .29, .025], "#c8b9ef");
     addSphere([.96, .65, 0], [.25, .22, .21], "#303b38");
     addSphere([1.03, .71, .02], [.16, .15, .16], "#d9d4c2");
     addSphere([.73, 1.09, 0], [.31, .12, .23], dark);
@@ -210,18 +225,17 @@
     addCylinder([1.72, 1.28, 0], [1.61, 1.31, .22], .034, dark);
     addCylinder([1.72, 1.28, 0], [1.61, 1.31, -.22], .034, dark);
 
-    addSphere([.6, 1.55, 0], [.25, .37, .25], cloth);
-    addSphere([.68, 1.79, 0], [.21, .22, .21], "#deaa82");
-    addSphere([.7, 1.84, 0], [.235, .25, .23], "#f2c65d");
-    addSphere([.89, 1.82, 0], [.16, .12, .19], dark);
-    addCylinder([.55, 1.41, .18], [.32, 1.06, .16], .075, cloth);
-    addCylinder([.32, 1.06, .16], [.55, .91, .16], .072, "#e2ab83");
-    addCylinder([.64, 1.4, -.18], [.42, 1.08, -.16], .072, cloth);
-    addCylinder([.42, 1.08, -.16], [.61, .94, -.16], .068, "#e2ab83");
-    addCylinder([.76, 1.62, .2], [1.05, 1.28, .15], .062, cloth);
-    addCylinder([1.05, 1.28, .15], [1.63, 1.22, .13], .052, "#e2ab83");
-    addCylinder([.76, 1.62, -.2], [1.04, 1.3, -.15], .062, cloth);
-    addCylinder([1.04, 1.3, -.15], [1.63, 1.22, -.13], .052, "#e2ab83");
+    addBox([.64, 1.52, 0], [.43, .48, .43], "#f0eee6");
+    addBox([.68, 1.92, 0], [.37, .37, .35], skin);
+    addBox([.69, 2.12, 0], [.41, .12, .39], "#29292f");
+    addBox([.43, 1.29, .14], [.25, .42, .24], "#67686a");
+    addBox([.43, 1.29, -.14], [.25, .42, .24], "#67686a");
+    addBox([.44, .99, .14], [.31, .12, .24], "#f5f4ed");
+    addBox([.44, .99, -.14], [.31, .12, .24], "#f5f4ed");
+    addCylinder([.53, 1.62, .21], [.96, 1.35, .16], .075, "#f0eee6");
+    addCylinder([.96, 1.35, .16], [1.61, 1.28, .13], .052, skin);
+    addCylinder([.53, 1.62, -.21], [.96, 1.35, -.16], .075, "#f0eee6");
+    addCylinder([.96, 1.35, -.16], [1.61, 1.28, -.13], .052, skin);
 
     const data = new Float32Array(bikeVertices);
     bikeVertexCount = data.length / 10;
@@ -281,7 +295,7 @@
     const fov = 39 * Math.PI / 180;
     const projection = perspective(fov, width / height, .1, 60);
     const view = lookAt([2.35, 3.75, 8.3], [0, 2.35, 0], [0, 1, 0]);
-    const angle = state.trickTime > 0 ? state.trickRotation : state.wheelie && state.speed > 5
+    const angle = state.trickTime > 0 ? state.trickRotation : state.wheelie && (state.speed > 5 || !state.running)
       ? .25 + .20 * state.speed / state.maxSpeed : 0;
     const c = Math.cos(angle), s = Math.sin(angle);
     const rootX = -1.03 + state.x * 1.15;
@@ -500,6 +514,69 @@
     ctx.fillRect(w * .5 - 2, h * .48, 4, h * .05);
   }
 
+  function drawStuntYard() {
+    const w = state.width;
+    const h = state.height;
+    const floorTop = h * .69;
+    const wall = ctx.createLinearGradient(0, 0, 0, floorTop);
+    wall.addColorStop(0, "#888785");
+    wall.addColorStop(1, "#77797b");
+    ctx.fillStyle = wall;
+    ctx.fillRect(0, 0, w, floorTop);
+    ctx.strokeStyle = "#b9b8b044";
+    ctx.lineWidth = 1;
+    const panelWidth = Math.max(70, w * .16);
+    for (let x = 0; x < w; x += panelWidth) {
+      ctx.strokeRect(x, h * .08, panelWidth, floorTop * .57);
+      ctx.beginPath();
+      ctx.moveTo(x, floorTop * .4);
+      ctx.lineTo(x + panelWidth, floorTop * .4);
+      ctx.stroke();
+    }
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.font = `900 ${Math.min(w * .2, h * .34)}px Arial Black, Arial, sans-serif`;
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#4a307788";
+    ctx.fillStyle = "#a887e9cc";
+    ctx.shadowColor = "#b498ee66";
+    ctx.shadowBlur = 13;
+    ctx.strokeText("VOLT", w * .5, h * .39, w * .83);
+    ctx.fillText("VOLT", w * .5, h * .39, w * .83);
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = "#eadf9a";
+    ctx.lineWidth = 3;
+    ctx.shadowColor = "#f4e39c";
+    ctx.shadowBlur = 5;
+    ctx.beginPath();
+    const waveX = w * .68;
+    const waveY = h * .22;
+    ctx.moveTo(waveX, waveY + 22);
+    for (let i = 0; i <= 8; i++) {
+      const x = waveX + i * w * .035;
+      const y = waveY + (i % 2 ? -19 : 17);
+      ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+    const concrete = ctx.createLinearGradient(0, floorTop, 0, h);
+    concrete.addColorStop(0, "#98999a");
+    concrete.addColorStop(1, "#696c70");
+    ctx.fillStyle = concrete;
+    ctx.fillRect(0, floorTop, w, h - floorTop);
+    ctx.fillStyle = "#d4d0c555";
+    ctx.fillRect(0, floorTop + 8, w, 3);
+    ctx.fillStyle = "#ece9df";
+    ctx.fillRect(0, h * .91, w, 4);
+    ctx.fillStyle = "#4c4e51";
+    for (let i = 0; i < 12; i++) {
+      const x = hash(i + 390) * w;
+      const y = floorTop + hash(i + 920) * (h - floorTop);
+      ctx.fillRect(x, y, 2 + hash(i + 222) * 5, 1);
+    }
+  }
+
   function drawPalm(x, ground, scale, side, index) {
     const height = scale * (.19 + hash(index + 50) * .05);
     const lean = (hash(index + 60) - .5) * 19;
@@ -639,7 +716,8 @@
       return;
     }
     const bikeScale = scale * 1.15;
-    const liftWheel = state.wheelie && state.speed > 5 ? -Math.min(39, 19 + state.speed * .34) * bikeScale : 0;
+    const liftWheel = state.wheelie && (state.speed > 5 || !state.running)
+      ? -Math.min(39, 19 + state.speed * .34) * bikeScale : 0;
     const rearX = -44 * bikeScale, frontX = 44 * bikeScale;
     const wheelY = 31 * bikeScale;
     const radius = 18 * bikeScale;
@@ -713,10 +791,13 @@
   function render() {
     if (!ctx || !state.width || !state.height) return;
     ctx.clearRect(0, 0, state.width, state.height);
-    drawSky();
-    drawSkyline();
-    drawScenery();
-    drawRoad();
+    if (state.scene === "stunt") drawStuntYard();
+    else {
+      drawSky();
+      drawSkyline();
+      drawScenery();
+      drawRoad();
+    }
     if (state.running) drawCollectibles();
     if (state.camera === "first" || !gl || !bikeProgram) {
       bikeCanvas.style.visibility = "hidden";
@@ -789,6 +870,8 @@
   function startRide() {
     if (state.running) return;
     state.running = true;
+    state.wheelie = false;
+    document.getElementById("wheelieButton").classList.remove("active");
     document.getElementById("startScreen").classList.add("hidden");
     ensureAudio();
     state.last = performance.now();
@@ -814,11 +897,27 @@
     render();
   }
 
+  function toggleScene() {
+    state.scene = state.scene === "stunt" ? "coast" : "stunt";
+    const stunt = state.scene === "stunt";
+    document.getElementById("locationText").textContent = state.scene === "stunt"
+      ? "VOLT STUNT YARD / PRACTICE BAY" : "SUNSHORE CITY / COAST ROAD";
+    document.getElementById("sceneButton").textContent = state.scene === "stunt"
+      ? "↗  Coast road" : "▧  Stunt yard";
+    document.getElementById("startEyebrow").textContent = stunt
+      ? "VOLT STUNT YARD / PRACTICE BAY" : "SUNSHORE CITY IS YOURS";
+    document.getElementById("startDescription").textContent = stunt
+      ? "One ride. A hundred ways to style it." : "Hit the road. The coast is calling.";
+    showToast(state.scene === "stunt" ? "WELCOME TO THE STUNT YARD" : "BACK TO THE COAST ROAD");
+    render();
+  }
+
   function ensureWheelieView() {
     if (state.camera === "first") {
       state.camera = "third";
       document.getElementById("cameraButton").textContent = "◉  Third person";
       showToast("THIRD-PERSON WHEELIE VIEW");
+      render();
     }
   }
 
@@ -918,6 +1017,7 @@
   if (!createBikeRenderer()) bikeCanvas.style.display = "none";
   buildGarage();
   resize();
+  document.getElementById("wheelieButton").classList.add("active");
   window.addEventListener("resize", resize);
   document.getElementById("startRide").addEventListener("click", startRide);
   document.getElementById("wheelieButton").addEventListener("click", event => {
@@ -930,6 +1030,7 @@
   });
   document.getElementById("trickButton").addEventListener("click", trick);
   document.getElementById("cameraButton").addEventListener("click", toggleCamera);
+  document.getElementById("sceneButton").addEventListener("click", toggleScene);
   document.getElementById("audioToggle").addEventListener("click", event => {
     state.sound = !state.sound;
     event.currentTarget.textContent = state.sound ? "♪ SOUND ON" : "♪ SOUND OFF";

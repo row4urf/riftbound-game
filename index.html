@@ -74,10 +74,10 @@
     .ride-score span{color:var(--muted);font-size:8px;font-weight:900;letter-spacing:1px}
     .start-screen{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,#172e3155,#15292b66);transition:opacity .4s}
     .start-screen.hidden{opacity:0;pointer-events:none}
-    .start-content{text-align:center;color:#fff;text-shadow:0 2px 12px #16363b88}
+    .start-content{position:absolute;top:7%;left:10px;right:10px;text-align:center;color:#fff;text-shadow:0 2px 12px #16363b88}
     .start-content .tiny-label{color:#e0e8d2}
-    .start-content h2{font:900 clamp(36px,6vw,62px)/.9 var(--display);margin:10px 0;text-transform:uppercase}
-    .start-content p{font-size:10px;color:#f0ede2;margin:0 0 17px}
+    .start-content h2{font:900 clamp(34px,5vw,50px)/.88 var(--display);margin:7px 0;text-transform:uppercase}
+    .start-content p{font-size:10px;color:#f0ede2;margin:0 0 12px}
     .start-button,.action-button{border:0;background:var(--coral);color:#fff;padding:13px 22px;font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;box-shadow:0 5px 16px #63301d44;transition:transform .15s,filter .15s}
     .start-button:hover,.action-button:hover{transform:translateY(-2px);filter:brightness(1.05)}
     .ride-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}
@@ -128,7 +128,7 @@
     <main>
       <div class="intro-row">
         <div><div class="kicker">Electric coast · free ride</div><h1>Own the <span>afterglow.</span></h1></div>
-        <p class="intro-copy">Catch the breeze and cruise a sunlit coast city. Pick your ride, hit the throttle, and find your own line through the palms.</p>
+        <p class="intro-copy">Take a coast-road cruise or roll into the stunt yard. Pick your ride, lift the front wheel, and put your own style on the pavement.</p>
       </div>
       <section class="game-layout" id="ride">
         <aside class="garage" id="garage">
@@ -151,12 +151,12 @@
             <canvas id="rideCanvas" aria-label="Interactive electric motorcycle city ride"></canvas>
             <canvas id="bike3dCanvas" aria-label="3D rider and electric bike performing wheelies"></canvas>
             <div class="game-hud">
-              <div class="hud-top"><div class="location-tag"><b>●</b>&nbsp; SUNSHORE CITY &nbsp; / &nbsp; COAST ROAD</div><div class="weather-tag">☀ &nbsp; 84° &nbsp; GOLDEN HOUR</div></div>
+              <div class="hud-top"><div class="location-tag"><b>●</b>&nbsp; <span id="locationText">VOLT STUNT YARD / PRACTICE BAY</span></div><div class="weather-tag">☀ &nbsp; 84° &nbsp; GOLDEN HOUR</div></div>
               <div class="speed-card"><strong id="speedReadout">00<small>MPH</small></strong><span>BATTERY <b id="batteryReadout">100%</b></span></div>
               <div class="ride-score"><strong id="scoreReadout">0</strong><span>RIDE SCORE</span></div>
               <div class="toast" id="rideToast" role="status" aria-live="polite"></div>
             </div>
-            <div class="start-screen" id="startScreen"><div class="start-content"><div class="tiny-label">SUNSHORE CITY IS YOURS</div><h2>Find your<br>own line.</h2><p>Hit the road. The coast is calling.</p><button class="start-button" id="startRide">▶ &nbsp; Start your ride</button></div></div>
+            <div class="start-screen" id="startScreen"><div class="start-content"><div class="tiny-label" id="startEyebrow">VOLT STUNT YARD / PRACTICE BAY</div><h2>Find your<br>own line.</h2><p id="startDescription">One ride. A hundred ways to style it.</p><button class="start-button" id="startRide">▶ &nbsp; Start your ride</button></div></div>
             <div class="touch-controls">
               <div class="touch-stick" id="moveStick" aria-label="Steering joystick"><div class="stick-knob"></div></div>
               <div class="touch-buttons">
@@ -168,7 +168,7 @@
           </div>
           <div class="ride-controls" id="guide">
             <div class="control-legend"><span><i class="keycap">W</i>THROTTLE</span><span><i class="keycap">A</i><i class="keycap">D</i>STEER</span><span><i class="keycap">SPACE</i>WHEELIE</span><span><i class="keycap">X</i>TRICK</span><span><i class="keycap">C</i>CAMERA</span></div>
-            <div class="action-group"><button class="action-button" id="wheelieButton">↑ &nbsp; Wheelie</button><button class="action-button" id="trickButton">✦ &nbsp; Trick</button><button class="action-button" id="cameraButton">◉ &nbsp; Third person</button></div>
+            <div class="action-group"><button class="action-button" id="wheelieButton">↑ &nbsp; Wheelie</button><button class="action-button" id="trickButton">✦ &nbsp; Trick</button><button class="action-button" id="cameraButton">◉ &nbsp; Third person</button><button class="action-button" id="sceneButton">↗ &nbsp; Coast road</button></div>
           </div>
         </div>
       </section>
